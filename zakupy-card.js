@@ -2,16 +2,16 @@ const IKONY={"Mięso_wędliny_i_ryby/Kabanosy": "data:image/png;base64,iVBORw0KG
 const DANE=[["Pieczywo", "Pieczywo", [["Bułki", "Bułki", ["Grahanki", "Bułki maślane", "Buła"]], ["Chleb", "Chleb", ["Chleb zwykły"]], ["Chleb tostowy", "Chleb_tostowy", []], ["Bagietka", "Bagietka", ["Bagietka zwykła", "Bagietka do bruschetty"]], ["Bułka tarta", "Bułka_tarta", []]]], ["Mięso, wędliny i ryby", "Mięso_wędliny_i_ryby", [["Wędlina", "Wędlina", ["Wędlina drobiowa", "Wędlina krakowska"]], ["Mięso na rosół", "Mięso_na_rosół", []], ["Filet z kurczaka", "Filet_z_kurczaka", []], ["Parówki", "Parówki", []], ["Kabanosy", "Kabanosy", []], ["Śledź", "Śledź", []], ["Łosoś", "Łosoś_świeży", ["Łosoś świeży", "Łosoś wędzony"]]]], ["Nabiał i jaja", "Nabiał_i_jaja", [["Mleko", "Mleko", ["Mleko zwykłe", "Mleko migdałowe", "Mleko w proszku", "Mleko roślinne", "Mleko skondensowane"]], ["Ser", "Ser", ["Ser żółty", "Ser wędzony"]], ["Mozzarella", "Mozzarella", []], ["Jajka", "Jajka", []], ["Jogurt", "Jogurt", ["Jogurt naturalny", "Jogurt vege"]], ["Śmietana", "Śmietana", ["Śmietana zwykła", "Śmietana kremówka", "Bita śmietana"]], ["Margaryna", "Margaryna", []], ["Masło", "Masło", []]]], ["Warzywa i owoce", "Warzywa_i_owoce", [["Pomidor", "Pomidor", ["Pomidorki koktajlowe"]], ["Pomidory w puszce", "Pomidory_w_puszce", []], ["Marchewka", "Marchewka", []], ["Ziemniaki", "Ziemniaki", []], ["Papryka", "Papryka", ["Papryka czerwona", "Papryka zielona"]], ["Sałata", "Sałata", ["Sałata lodowa", "Mix sałat"]], ["Por", "Por", []], ["Koperek", "Koperek", []], ["Surówka", "Surówka", []], ["Cebula", "Cebula", ["Cebula zwykła", "Cebula czerwona", "Zielona cebulka"]], ["Szczypiorek", "Szczypiorek", []], ["Warzywa na patelnię", "Warzywa_na_patelnię", []], ["Fasolka mrożona", "Fasolka_mrożona", []], ["Czosnek", "Czosnek", []], ["Kalafior", "Kalafior", ["Kalafior świeży", "Kalafior mrożony"]], ["Ogórek", "Ogórek", []], ["Jabłko", "Jabłko", []], ["Banan", "Banan", []], ["Arbuz", "Arbuz", []], ["Cytryna", "Cytryna", []], ["Gruszka", "Gruszka", []], ["Nektarynki", "Nektarynki", []], ["Winogrono", "Winogrono", ["Winogrono zwykłe", "Winogrono bezpestkowe"]], ["Borówki", "Borówki", []], ["Truskawki", "Truskawki", ["Truskawki świeże", "Truskawki liofilizowane"]]]], ["Sypkie i spiżarnia", "Sypkie_i_spiżarnia", [["Płatki i musli", "Płatki_i_musli", ["Płatki kukurydziane", "Płatki owsiane", "Musli"]], ["Mąka", "Mąka", ["Mąka pszenna", "Mąka żytnia"]], ["Cukier", "Cukier", ["Cukier zwykły", "Cukier puder", "Cukier wanilinowy"]], ["Majonez", "Majonez", ["Majonez zwykły", "Majonez w tubce"]], ["Ketchup", "Ketchup", []], ["Sól", "Sól", []], ["Kuskus", "Kuskus", ["Kuskus zwykły", "Kuskus perłowy"]], ["Makaron", "Makaron", []], ["Oliwa", "Oliwa", []], ["Słonecznik", "Słonecznik", []], ["Pistacje", "Pistacje", []]]], ["Słodycze, przekąski, mrożonki", "Słodycze_przekąski_mrożonki", [["Frytki", "Frytki", []], ["Chipsy", "Chipsy", []], ["Czekolada", "Czekolada", ["Czekolada gorzka", "Czekolada mleczna"]], ["Krakersy", "Krakersy", []], ["Lody", "Lody", ["Lody śmietankowe", "Lody miętowe"]]]], ["Napoje", "Napoje", [["Sok pomarańczowy", "Sok_pomarańczowy", []], ["Piwo", "Piwo", []], ["Kawa", "Kawa", ["Kawa zwykła", "Kawa fusiara"]], ["Woda gazowana", "Woda_gazowana", []]]]];
 const OPCJE = {
   wyglad: ['Wygląd', {kafelki:'Kafelki', kasa:'Kasa (duże)', kompakt:'Kompaktowy', lista:'Lista'}],
-  widok: ['Widok', {kategorie:'Najpierw kategorie', wszystko:'Wszystkie produkty'}],
-  tryb: ['Dotknięcie', {strzalka:'Dodaje od razu, ▸ szczegóły', panel:'Otwiera szczegóły', szybki:'Tylko produkt główny'}],
+  widok: ['Widok', {wszystko:'Wszystkie produkty', kategorie:'Najpierw kategorie'}],
+  uklad: ['Układ wszystkich', {ciagly:'Ciągły (kategorie jedna za drugą)', grupy:'Osobne grupy'}],
   warianty: ['Warianty', {tak:'Pokazuj', nie:'Ukryj'}],
-  opis: ['Ilość i opis', {tak:'Pokazuj', nie:'Ukryj'}],
+  pokaz_ilosc: ['Pokaż ilość', {tak:'Tak', nie:'Nie'}],
+  podsumowanie: ['Podsumowanie (koszyk)', {nie:'Nie', tak:'Tak'}],
 };
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sciezka = (d,f) => '@' + d + '/' + f;
 const domyslne = () => DANE.map(([n,d,P]) => ({n, i:sciezka(d,'_kategoria'), p:P.map(([pn,f,w]) => ({n:pn, i:sciezka(d,f), w:[...w]}))}));
-const ikona = i => IKONY[String(i).slice(1)] && String(i)[0] === '@' ? `<img src="${IKONY[i.slice(1)]}">` : /^(\/|data:image|https?:)/.test(i) ? `<img src="${esc(i)}">` : `<i>${esc(i || '🛒')}</i>`;
-
+const ikona = i => String(i)[0] === '@' && IKONY[i.slice(1)] ? `<img src="${IKONY[i.slice(1)]}">` : /^(\/|data:image|https?:)/.test(i) ? `<img src="${esc(i)}">` : `<i>${esc(i || '🛒')}</i>`;
 const skrot = (p, v) => v.startsWith(p.n + ' ') ? v.slice(p.n.length + 1) : v;
 // "Mleko (migdałowe, 2 szt., Łaciate)" -> {wariant, ile, opis}; null = inny produkt
 const rozbierz = (p, tekst) => {
@@ -27,6 +27,10 @@ const rozbierz = (p, tekst) => {
   if (m) cz.shift();
   return {wariant:wariant || p.n, ile:m ? +m[1] : 1, opis:cz.join(', ')};
 };
+const zloz = (p, s) => {
+  const info = [s.wariant !== p.n ? skrot(p, s.wariant) : '', s.ile > 1 ? s.ile + ' szt.' : '', s.opis.trim()].filter(Boolean).join(', ');
+  return p.n + (info ? ' (' + info + ')' : '');
+};
 
 class ZakupyCard extends HTMLElement {
   static getStubConfig() { return {entity:'todo.shopping_list'}; }
@@ -35,80 +39,87 @@ class ZakupyCard extends HTMLElement {
       ...Object.entries(OPCJE).map(([name,[,o]]) => ({name, selector:{select:{mode:'dropdown', options:Object.entries(o).map(([value,label]) => ({value,label}))}}}))]};
   }
   setConfig(c) {
-    this.domyslna = c.entity || 'todo.shopping_list';
-    let l = {}; try { l = JSON.parse(localStorage.getItem('zakupy-lista')) || {}; } catch (e) {}
-    this.entity = l.cfg === this.domyslna ? l.lista : this.domyslna;
-    let z = {}; try { z = JSON.parse(localStorage.getItem('zakupy-opcje')) || {}; } catch (e) {}
+    this.cfg = c; this.items = []; this.zapisane = this.zapisane || {};
+    this.ustaw();
+    if (this.dane) { this.odswiez(); }
+  }
+  // wybór użytkownika > konfiguracja karty > domyślne
+  ustaw() {
     this.o = {};
-    for (const [k,[,v]] of Object.entries(OPCJE)) this.o[k] = v[z[k]] ? z[k] : v[c[k]] ? c[k] : Object.keys(v)[0];
-    this.items = []; this.kat = null; this.sel = null; this.form = null; this.edycja = false;
+    for (const [k,[,v]] of Object.entries(OPCJE)) this.o[k] = v[this.zapisane[k]] ? this.zapisane[k] : v[this.cfg[k]] ? this.cfg[k] : Object.keys(v)[0];
+    this.entity = this.zapisane.lista || this.cfg.entity || 'todo.shopping_list';
   }
   set hass(h) {
     this._hass = h;
-    const s = h.states[this.entity];
-    if (!this.shadowRoot) { this.attachShadow({mode:'open'}); this.stan = s; this.wczytaj(); }
-    else if (s !== this.stan) { this.stan = s; this.odswiez(); }
+    if (!this.shadowRoot) { this.attachShadow({mode:'open'}); this.wczytaj(); }
+    else if (this.dane && h.states[this.entity] !== this.stan) this.odswiez();
   }
   async wczytaj() {
     try {
-      const r = await this._hass.callWS({type:'frontend/get_user_data', key:'zakupy_produkty'});
-      this.dane = r.value || domyslne();
-      // zapisy z wersji 3: ścieżki /local/ikony -> wbudowane ikony
-      for (const k of this.dane) for (const x of [k, ...k.p]) {
-        const m = String(x.i).match(/^\/local\/ikony\/(.+)\.png$/);
-        if (m && IKONY[decodeURIComponent(m[1])]) x.i = '@' + decodeURIComponent(m[1]);
-      }
-    } catch (e) { this.blad = 'Nie można wczytać produktów: ' + e.message; }
+      const pobierz = async key => (await this._hass.callWS({type:'frontend/get_user_data', key})).value;
+      this.zapisane = await pobierz('zakupy_opcje') || {};
+      this.ustaw();
+      this.dane = await pobierz('zakupy_produkty') || domyslne();
+    } catch (e) { this.blad = 'Nie można wczytać danych: ' + e.message; return this.rysuj(); }
     await this.odswiez();
   }
-  async zachowaj() {
-    try { await this._hass.callWS({type:'frontend/set_user_data', key:'zakupy_produkty', value:this.dane}); this.blad = ''; }
-    catch (e) { this.blad = 'Nie zapisano zmian: ' + e.message; }
+  async zapiszDane(key, value) {
+    try { await this._hass.callWS({type:'frontend/set_user_data', key, value}); this.blad = ''; }
+    catch (e) { this.blad = 'Nie zapisano zmian: ' + e.message; this.rysuj(); }
+  }
+  async opcja(k, v) {
+    this.zapisane[k] = v; this.ustaw(); this.otw = null; this.kat = null;
+    if (k === 'lista') { this.items = []; this.blad = ''; await this.odswiez(); } else this.rysuj();
+    await this.zapiszDane('zakupy_opcje', this.zapisane);
   }
   async odswiez() {
+    const e = this.entity;
+    this.stan = this._hass.states[e];
     try {
-      const r = await this._hass.callWS({type:'todo/item/list', entity_id:this.entity});
+      const r = await this._hass.callWS({type:'todo/item/list', entity_id:e});
+      if (e !== this.entity) return;
       this.items = r.items.filter(i => i.status === 'needs_action');
-    } catch (e) { this.blad = 'Błąd odczytu listy: ' + this.entity; }
+    } catch (x) { this.blad = 'Błąd odczytu listy: ' + e; }
     const a = this.shadowRoot.activeElement;
     if (!a || a.tagName !== 'INPUT') this.rysuj();
-  }
-  wpisy(p) { return this.items.filter(i => rozbierz(p, i.summary)); }
-  get opisy() { return this.o.opis === 'tak'; }
-  zmienListe(e) {
-    this.entity = e; this.items = []; this.sel = null; this.blad = ''; this.stan = this._hass.states[e];
-    try { localStorage.setItem('zakupy-lista', JSON.stringify({cfg:this.domyslna, lista:e})); } catch (x) {}
-    this.rysuj(); this.odswiez();
   }
   async usluga(nazwa, dane) {
     if (this.zajete) return;
     this.zajete = true;
-    try { await this._hass.callService('todo', nazwa, dane, {entity_id:this.entity}); this.blad = ''; this.sel = null; this.shadowRoot.activeElement?.blur(); await this.odswiez(); }
-    catch (e) { this.blad = 'Błąd: ' + e.message; this.rysuj(); }
+    try {
+      await this._hass.callService('todo', nazwa, dane, {entity_id:this.entity});
+      this.blad = ''; this.shadowRoot.activeElement?.blur(); await this.odswiez();
+    } catch (e) { this.blad = 'Błąd: ' + e.message; this.rysuj(); }
     finally { this.zajete = false; }
   }
-  przelacz(p) {
-    const w = this.wpisy(p), j = w.find(i => i.summary === p.n) || w[0];
-    return this.usluga(j ? 'remove_item' : 'add_item', {item: j ? j.uid : p.n});
+  dodaj(t) { return this.usluga('add_item', {item:t}); }
+  usun(lista) { if (lista.length) return this.usluga('remove_item', {item:lista.map(i => i.uid)}); }
+  zmien(j, t) { if (j.summary !== t) return this.usluga('update_item', {item:j.uid, rename:t}); }
+  wpisy(p) { return this.items.filter(i => rozbierz(p, i.summary)); }
+  dotknij(p) {
+    const w = this.wpisy(p), warianty = this.o.warianty === 'tak' && p.w.length && !p.inne;
+    if (!warianty) { this.otw = null; return w.length ? this.usun(w) : this.dodaj(p.n); }
+    if (!w.length) { this.otw = p.n; return this.dodaj(p.n); }
+    if (this.otw === p.n) { this.otw = null; return this.usun(w); }
+    this.otw = p.n;
   }
-  wybierz(v) {
-    const s = this.sel, j = this.wpisy(s.p).find(i => rozbierz(s.p, i.summary).wariant === v);
-    s.wariant = v; s.uid = j?.uid;
-    if (j) Object.assign(s, rozbierz(s.p, j.summary));
+  wariant(p, v) {
+    const w = this.wpisy(p), j = w.find(i => rozbierz(p, i.summary).wariant === v);
+    if (j) {
+      const s = rozbierz(p, j.summary);
+      return w.length > 1 ? this.usun([j]) : this.zmien(j, zloz(p, {...s, wariant:p.n}));
+    }
+    const goly = w.find(i => rozbierz(p, i.summary).wariant === p.n);
+    return goly ? this.zmien(goly, zloz(p, {...rozbierz(p, goly.summary), wariant:v})) : this.dodaj(zloz(p, {wariant:v, ile:1, opis:''}));
   }
-  nazwa() {
-    const s = this.sel, info = [s.wariant !== s.p.n ? skrot(s.p, s.wariant) : '',
-      this.opisy && s.ile > 1 ? s.ile + ' szt.' : '', this.opisy ? s.opis.trim() : ''].filter(Boolean).join(', ');
-    return s.p.n + (info ? ' (' + info + ')' : '');
-  }
-  zapisz() {
-    const s = this.sel, n = this.nazwa();
-    if (!s.uid) return this.usluga('add_item', {item:n});
-    if (this.items.find(i => i.uid === s.uid)?.summary !== n) return this.usluga('update_item', {item:s.uid, rename:n});
-    this.sel = null; this.rysuj();
+  ilosc(p, j, d) {
+    const s = rozbierz(p, j.summary);
+    s.ile += d;
+    return s.ile < 1 ? this.usun([j]) : this.zmien(j, zloz(p, s));
   }
   edytuj(typ, obj, lista) {
-    this.form = {typ, obj, lista, n:obj?.n || '', i:obj?.i || '', w:(obj?.w || []).join(', '), usun:false};
+    this.ust = false;
+    this.form = {typ, obj, lista, n:obj?.n || '', i:obj?.i || '', w:(obj?.w || []).join(', '), pewny:false};
   }
   async zatwierdz() {
     const f = this.form;
@@ -117,14 +128,18 @@ class ZakupyCard extends HTMLElement {
     o.n = f.n.trim(); o.i = f.i.trim();
     if (f.typ === 'prod') o.w = f.w.split(',').map(x => x.trim()).filter(Boolean);
     if (!f.obj) f.lista.push(o);
-    this.form = null; await this.zachowaj(); this.rysuj();
+    this.form = null; this.rysuj(); await this.zapiszDane('zakupy_produkty', this.dane);
   }
   async usunElement() {
     const f = this.form;
-    if (!f.usun) { f.usun = true; return this.rysuj(); }
+    if (!f.pewny) { f.pewny = true; return; }
     f.lista.splice(f.lista.indexOf(f.obj), 1);
-    if (f.typ === 'kat') this.kat = null;
-    this.form = null; await this.zachowaj(); this.rysuj();
+    this.form = null; this.kat = null; this.rysuj(); await this.zapiszDane('zakupy_produkty', this.dane);
+  }
+  dodajInny() {
+    const t = (this.inny || '').trim();
+    this.inny = null;
+    if (t) return this.dodaj(t);
   }
   wczytajIkone(plik) {
     const img = new Image(), url = URL.createObjectURL(plik);
@@ -136,73 +151,98 @@ class ZakupyCard extends HTMLElement {
     };
     img.src = url;
   }
+  // pozycje spoza karty jako kategoria "Inne"
+  inne() {
+    const znane = this.dane.flatMap(k => k.p);
+    const nazwy = this.items.filter(i => !znane.some(p => rozbierz(p, i.summary)))
+      .map(i => i.summary.replace(/ \([^()]*\)$/, ''));
+    return {n:'Inne', i:'📦', inne:true, p:[...new Set(nazwy)].map(n => ({n, i:'📦', w:[], inne:true}))};
+  }
   rysuj() {
     if (!this.dane) { this.shadowRoot.innerHTML = `<ha-card style="padding:12px">${esc(this.blad || 'Wczytywanie…')}</ha-card>`; return; }
     const akcje = [];
-    const btn = (tekst, fn, klasa='') => { akcje.push(fn); return `<button data-a="${akcje.length-1}" class="${klasa}">${tekst}</button>`; };
-    const kafel = (x, fn, on, extra='') => `<div class="t">${btn(ikona(x.i) + `<span>${esc(x.n)}</span>`, fn, 'k' + (on ? ' on' : ''))}${extra}</div>`;
-    const otworz = p => {
-      this.sel = {p, ile:1, opis:''};
-      const w = this.wpisy(p)[0];
-      this.wybierz(w ? rozbierz(p, w.summary).wariant : p.n);
+    const btn = (tekst, fn, klasa='', opis='') => { akcje.push(fn); return `<button data-a="${akcje.length-1}" class="${klasa}" ${opis ? `aria-label="${opis}" title="${opis}"` : ''}>${tekst}</button>`; };
+    const kafel = (x, fn, on, pod='', etykieta='', klasa='') => `<div class="t">${btn((etykieta ? `<small>${esc(etykieta)}</small>` : '') + ikona(x.i) + `<span>${esc(x.n)}</span>`, fn, 'k' + (on ? ' on' : '') + klasa)}${pod}</div>`;
+    const licznik = (p, j) => `<div class="r">${btn('−', () => this.ilosc(p, j, -1), 'm', 'Mniej')}<b>${rozbierz(p, j.summary).ile}</b>${btn('+', () => this.ilosc(p, j, 1), 'm', 'Więcej')}</div>`;
+    const produkt = (p, k, etykieta) => {
+      if (this.edycja) return kafel(p, () => this.edytuj('prod', p, k.p), false, '', etykieta);
+      const w = this.wpisy(p);
+      let pod = '';
+      if (this.otw === p.n && this.o.warianty === 'tak' && p.w.length) {
+        const wybrane = w.map(i => rozbierz(p, i.summary).wariant);
+        pod += p.w.map(v => btn(esc(skrot(p, v)), () => this.wariant(p, v), 'm' + (wybrane.includes(v) ? ' on' : ''))).join('');
+      }
+      if (this.o.pokaz_ilosc === 'tak') pod += w.map(j => {
+        const v = rozbierz(p, j.summary).wariant;
+        return (w.length > 1 ? `<small>${esc(skrot(p, v))}</small>` : '') + licznik(p, j);
+      }).join('');
+      if (w.length === 1) {
+        const s = rozbierz(p, w[0].summary);
+        const info = [s.wariant !== p.n ? skrot(p, s.wariant) : '', s.opis].filter(Boolean).join(', ');
+        pod += (info ? `<small>${esc(info)}</small>` : '') + btn('✎ opis', () => this.nota = {p, j:w[0], t:s.opis}, 'm');
+      }
+      return kafel(p, () => this.dotknij(p), w.length > 0, pod, etykieta, this.o.warianty === 'tak' && p.w.length ? ' war' : '');
     };
-    const produkt = (p, kat) => {
-      const w = this.wpisy(p), na = w.length > 0;
-      if (this.edycja) return kafel(p, () => this.edytuj('prod', p, kat.p));
-      const tryb = this.o.tryb;
-      const fn = tryb === 'panel' ? () => otworz(p)
-        : tryb === 'strzalka' && na && !w.some(i => i.summary === p.n) ? () => otworz(p) : () => this.przelacz(p);
-      return kafel(p, fn, na, tryb === 'strzalka' ? btn('▸', () => otworz(p), 's') : '');
-    };
-    const siatka = kat => `<div class="g">${kat.p.map(p => produkt(p, kat)).join('')}${this.edycja ? kafel({n:'Nowy produkt', i:'➕'}, () => this.edytuj('prod', null, kat.p)) : ''}</div>`;
-    let t = '';
+    const inne = this.inne();
+    let kategorie = [...this.dane, ...(inne.p.length && !this.edycja ? [inne] : [])];
+    if (this.koszyk && !this.edycja) kategorie = kategorie.map(k => ({...k, p:k.p.filter(p => this.wpisy(p).length)})).filter(k => k.p.length);
+    const nowy = k => this.edycja ? kafel({n:'Nowy produkt', i:'➕'}, () => this.edytuj('prod', null, k.p)) : '';
+    const grupa = k => `<h4>${esc(k.n)} ${this.edycja ? btn('✎', () => this.edytuj('kat', k, this.dane), 'm', 'Edytuj kategorię') : ''}</h4><div class="g">${k.p.map(p => produkt(p, k)).join('')}${nowy(k)}</div>`;
+    let tresc;
     if (this.form) {
       const f = this.form;
-      t = `<div class="p">${ikona(f.i)}<input data-f="n" placeholder="Nazwa">
-        <input data-f="i" placeholder="Ikona: emoji lub /local/…">
-        <label>Lub wybierz zdjęcie: <input type="file" accept="image/*"></label>
-        ${f.typ === 'prod' ? '<input data-f="w" placeholder="Warianty po przecinku">' : ''}
-        <div class="r">${btn('Zapisz', () => this.zatwierdz(), 'on')}${f.obj ? btn(f.usun ? 'Na pewno usunąć?' : 'Usuń', () => this.usunElement()) : ''}${btn('Anuluj', () => this.form = null)}</div></div>`;
-    } else if (this.sel) {
-      const s = this.sel, p = s.p, j = s.uid;
-      t = `<div class="p">${ikona(p.i)}<b>${esc(p.n)}</b>
-        ${this.o.warianty === 'tak' && p.w.length ? `<div class="r">${[p.n, ...p.w].map(v => btn(v === p.n ? 'Dowolny' : esc(v), () => this.wybierz(v), v === s.wariant ? 'on' : '')).join('')}</div>` : ''}
-        ${this.opisy ? `<div class="r">${btn('−', () => s.ile = Math.max(1, s.ile-1))}<b>${s.ile} szt.</b>${btn('+', () => s.ile++)}</div><input data-s="opis" placeholder="Opis, np. producent">` : ''}
-        <div class="r">${btn(j ? 'Zapisz' : 'Dodaj', () => this.zapisz(), 'on')}${j ? btn('Usuń', () => this.usluga('remove_item', {item:j})) : ''}${btn('Anuluj', () => this.sel = null)}</div></div>`;
-    } else if (this.o.widok === 'wszystko' && !this.edycja) {
-      t = this.dane.map(k => `<h4>${esc(k.n)}</h4>${siatka(k)}`).join('');
-    } else if (this.dane[this.kat]) {
-      const k = this.dane[this.kat];
-      t = `${btn('← Kategorie', () => this.kat = null)} <b>${esc(k.n)}</b> ${this.edycja ? btn('✏️ Kategoria', () => this.edytuj('kat', k, this.dane)) : ''}${siatka(k)}`;
-    } else {
-      t = `<div class="g">${this.dane.map((k,i) => kafel(k, () => this.kat = i)).join('')}${this.edycja ? kafel({n:'Nowa kategoria', i:'➕'}, () => this.edytuj('kat', null, this.dane)) : ''}</div>`;
-    }
+      tresc = `<div class="p">${ikona(f.i)}<input data-v="form.n" placeholder="Nazwa"><input data-v="form.i" placeholder="Ikona: emoji lub /local/…">
+        <label>Lub zdjęcie: <input type="file" accept="image/*"></label>${f.typ === 'prod' ? '<input data-v="form.w" placeholder="Warianty po przecinku">' : ''}
+        <div class="r">${btn('Zapisz', () => this.zatwierdz(), 'on')}${f.obj ? btn(f.pewny ? 'Na pewno usunąć?' : 'Usuń', () => this.usunElement()) : ''}${btn('Anuluj', () => this.form = null)}</div></div>`;
+    } else if (this.nota) {
+      const n = this.nota;
+      tresc = `<div class="p"><b>${esc(n.p.n)}</b><input data-v="nota.t" placeholder="Opis, np. producent"><div class="r">${btn('Zapisz', () => { this.nota = null; return this.zmien(n.j, zloz(n.p, {...rozbierz(n.p, n.j.summary), opis:n.t})); }, 'on')}${btn('Anuluj', () => this.nota = null)}</div></div>`;
+    } else if (this.edycja) {
+      tresc = this.dane.map(grupa).join('');
+    } else if (this.koszyk && !kategorie.length) {
+      tresc = '<p>Koszyk jest pusty.</p>';
+    } else if (this.o.widok === 'kategorie' && !this.koszyk) {
+      const k = kategorie.find(x => x.n === this.kat);
+      tresc = k ? btn('← Kategorie', () => this.kat = null) + grupa(k) : `<div class="g">${kategorie.map(x => kafel(x, () => this.kat = x.n)).join('')}</div>`;
+    } else if (this.o.uklad === 'ciagly') {
+      tresc = `<div class="g c">${kategorie.map(k => k.p.map((p,i) => produkt(p, k, i ? '' : k.n)).join('')).join('')}</div>`;
+    } else tresc = kategorie.map(grupa).join('');
+
     const listy = Object.keys(this._hass.states).filter(e => e.startsWith('todo.'));
-    const wybor = `<select data-lista aria-label="Lista zakupów">${listy.map(e => `<option value="${esc(e)}" ${e===this.entity?'selected':''}>${esc(this._hass.states[e].attributes.friendly_name || e)}</option>`).join('')}</select>`;
-    const gora = btn('⚙️', () => this.ust = !this.ust) + btn(this.edycja ? '✔ Koniec edycji' : '✏️ Edytuj', () => { this.edycja = !this.edycja; this.sel = this.form = null; this.kat = null; });
-    const ust = this.ust ? `<div class="p">${Object.entries(OPCJE).map(([k,[l,o]]) => `<label>${l}: <select data-o="${k}">${Object.entries(o).map(([v,n]) => `<option value="${v}" ${this.o[k]===v?'selected':''}>${n}</option>`).join('')}</select></label>`).join('')}</div>` : '';
+    const wybor = (k, l, opcje, akt) => `<label>${l}: <select data-o="${k}">${opcje.map(([v,n]) => `<option value="${esc(v)}" ${v===akt?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+    const ust = this.ust ? `<div class="p">${wybor('lista', 'Lista zakupów', listy.map(e => [e, this._hass.states[e].attributes.friendly_name || e]), this.entity)}
+      ${Object.entries(OPCJE).map(([k,[l,o]]) => wybor(k, l, Object.entries(o), this.o[k])).join('')}
+      <div class="r">${btn('➕ Nowa kategoria', () => this.edytuj('kat', null, this.dane))}${btn(this.edycja ? '✔ Koniec edycji' : '✎ Edytuj produkty', () => { this.edycja = !this.edycja; this.ust = false; this.otw = null; })}</div></div>` : '';
+    const gora = (this.edycja ? btn('✔ Koniec edycji', () => this.edycja = false, 'on') : btn('➕ Inny', () => { this.inny = ''; this.ust = false; }))
+      + (this.o.podsumowanie === 'tak' && !this.edycja ? btn(`🛒 Koszyk (${this.items.length})`, () => this.koszyk = !this.koszyk, this.koszyk ? 'on' : '') : '')
+      + btn('⚙️', () => this.ust = !this.ust, 'z', 'Ustawienia');
+    if (this.o.podsumowanie !== 'tak') this.koszyk = false;
+    const pole = this.inny != null ? `<div class="r"><input data-v="inny" placeholder="Nazwa produktu">${btn('Dodaj', () => this.dodajInny(), 'on ok')}${btn('Anuluj', () => this.inny = null)}</div>` : '';
     this.shadowRoot.innerHTML = `<style>
       ha-card{padding:10px}
       button,input,select{font:inherit;color:var(--primary-text-color);background:var(--card-background-color);border:2px solid var(--divider-color);border-radius:10px;padding:8px 10px;max-width:100%}
       button{cursor:pointer} button.on{border-color:var(--success-color,green);background:rgba(76,175,80,.2)}
-      .top,.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-      .top{justify-content:space-between}
-      .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
-      .t{position:relative;display:flex} .k{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
-      .s{position:absolute;top:2px;right:2px;padding:2px 9px}
+      .top,.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center} .top{justify-content:flex-end} .z{order:9}
+      .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px;align-items:start}
+      .t{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:center} .k{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
+      .c .k{position:relative;padding-top:18px} .k small{position:absolute;top:2px;left:4px;right:4px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--secondary-text-color)}
+      .m{font-size:12px;padding:3px 8px}
+      .k{position:relative} .war::after{content:'▾';position:absolute;right:4px;bottom:2px;width:16px;height:16px;line-height:16px;border-radius:50%;font-size:12px;background:var(--primary-color,#03a9f4);color:var(--text-primary-color,#fff)}
+      .lista .war::after{right:10px;bottom:calc(50% - 8px)}
       img{width:56px;height:56px;object-fit:contain} i{font-style:normal;font-size:44px;line-height:56px}
-      .p{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0}
-      .p>input{width:100%;box-sizing:border-box}
+      .p{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0} .p>input{width:100%;box-sizing:border-box}
       .kasa .g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))} .kasa img{width:96px;height:96px} .kasa i{font-size:76px;line-height:96px} .kasa .k{font-size:17px;font-weight:600}
-      .kompakt .g{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px} .kompakt img{width:32px;height:32px} .kompakt i{font-size:26px;line-height:32px} .kompakt .k{font-size:11px;padding:4px}
-      .lista .g{grid-template-columns:1fr;gap:4px} .lista .k{flex-direction:row;gap:12px;font-size:16px} .lista .k img{width:32px;height:32px} .lista .k i{font-size:26px;line-height:32px} .lista .s{top:8px;right:8px}
-    </style><ha-card class="${this.o.wyglad}"><div class="top"><span>${esc(this.blad || 'Na liście: ' + this.items.length)}</span><span>${gora}</span></div><div class="r">Lista: ${wybor}</div>${ust}${t}</ha-card>`;
+      .kompakt .g{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:4px} .kompakt img{width:32px;height:32px} .kompakt i{font-size:26px;line-height:32px} .kompakt .k{font-size:11px;padding-left:4px;padding-right:4px}
+      .lista .g{grid-template-columns:1fr;gap:4px} .lista .k{flex-direction:row;gap:12px;font-size:16px} .lista .c .k{padding-top:18px} .lista .k img{width:32px;height:32px} .lista .k i{font-size:26px;line-height:32px}
+    </style><ha-card class="${this.o.wyglad}"><div class="top">${gora}</div>${this.blad ? `<p>${esc(this.blad)}</p>` : ''}${ust}${pole}${tresc}</ha-card>`;
     const q = s => this.shadowRoot.querySelectorAll(s);
     q('[data-a]').forEach(b => b.onclick = () => { akcje[b.dataset.a](); this.rysuj(); });
-    q('[data-lista]').forEach(e => e.onchange = () => this.zmienListe(e.value));
-    q('[data-o]').forEach(e => e.onchange = () => { this.o[e.dataset.o] = e.value; this.sel = null; try { localStorage.setItem('zakupy-opcje', JSON.stringify(this.o)); } catch (x) {} this.rysuj(); });
-    q('[data-f]').forEach(e => { e.value = this.form[e.dataset.f]; e.oninput = () => this.form[e.dataset.f] = e.value; });
-    q('[data-s]').forEach(e => { e.value = this.sel.opis; e.oninput = () => this.sel.opis = e.value; });
+    q('[data-o]').forEach(e => e.onchange = () => this.opcja(e.dataset.o, e.value));
+    q('[data-v]').forEach(e => {
+      const [a,b] = e.dataset.v.split('.'), cel = b ? this[a] : this, k = b || a;
+      e.value = cel[k] || ''; e.oninput = () => cel[k] = e.value;
+      if (a === 'inny') e.onkeydown = x => { if (x.key === 'Enter') { this.dodajInny(); this.rysuj(); } };
+    });
     q('[type=file]').forEach(e => e.onchange = () => e.files[0] && this.wczytajIkone(e.files[0]));
   }
   getCardSize() { return 10; }

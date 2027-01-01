@@ -5,9 +5,10 @@ Karta Home Assistant do tworzenia listy zakupów szybkimi przyciskami, jak na ka
 ![Wbudowane ikony](docs/ikony.png)
 
 ## Funkcje
-- kategorie lub wszystkie produkty naraz, 4 wyglądy
-- warianty, ilość sztuk i opis
-- edytor produktów i kategorii z własnymi ikonami (⚙️ i ✏️ na karcie)
+- wszystkie produkty (układ ciągły lub w grupach) albo najpierw kategorie, 4 wyglądy
+- warianty i ilość bezpośrednio pod produktem, opis przez „✎ opis”
+- „➕ Inny” i kategoria „Inne” dla pozycji spoza karty
+- opcjonalny koszyk; ⚙️: lista, ustawienia i edycja produktów
 
 ## Wymagania
 Dowolna lista `todo.` z dodawaniem, usuwaniem i edycją pozycji (np. **Local To-do**). Listę wybierasz na karcie; `entity` w konfiguracji to lista domyślna.
@@ -25,13 +26,14 @@ Instalacja ręczna: skopiuj `zakupy-card.js` do `/config/www/` i dodaj zasób `/
 ```yaml
 type: custom:zakupy-card
 entity: todo.shopping_list
-wyglad: kafelki      # kafelki | kasa | kompakt | lista
-widok: kategorie     # kategorie | wszystko
-tryb: strzalka       # strzalka | panel | szybki
-warianty: tak        # tak | nie
-opis: tak            # tak | nie
+wyglad: kafelki        # kafelki | kasa | kompakt | lista
+widok: wszystko        # wszystko | kategorie
+uklad: ciagly          # ciagly | grupy
+warianty: tak          # tak | nie
+pokaz_ilosc: tak       # tak | nie
+podsumowanie: nie      # tak | nie
 ```
-Produkty są zapisywane osobno dla każdego użytkownika Home Assistant. Opcje wybrane w ⚙️ pamięta przeglądarka.
+Ustawienia z ⚙️ (w tym wybraną listę) i produkty Home Assistant zapisuje osobno dla każdego użytkownika.
 
 ## Licencje
 Kod: MIT. Ikony: [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Google).
