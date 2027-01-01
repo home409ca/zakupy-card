@@ -32,8 +32,12 @@ uklad: ciagly          # ciagly | grupy
 warianty: tak          # tak | nie
 pokaz_ilosc: tak       # tak | nie
 podsumowanie: nie      # tak | nie
+rozmiar: auto          # auto | s32 | s40 | s48 | s64 | s80 | s96 | s128
+kolumny: auto          # auto | k2…k6 | k8 | k10 | k12
+napis_wariantow: duzy  # duzy | bardzo | maly
+# profil: kuchnia      # opcjonalnie: osobne ustawienia dla drugiej karty
 ```
-Ustawienia z ⚙️ (w tym wybraną listę) i produkty Home Assistant zapisuje osobno dla każdego użytkownika.
+Ustawienia z ⚙️ są osobne dla użytkownika, dashboardu i typu ekranu (telefon/tablet). Baza produktów jest wspólna dla dashboardów danego użytkownika.
 
 ## Licencje
 Kod: MIT. Ikony: [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Google).
