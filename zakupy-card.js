@@ -60,6 +60,7 @@ class ZakupyCard extends HTMLElement {
       this.zapisane = await pobierz('zakupy_opcje') || {};
       this.ustaw();
       this.dane = await pobierz('zakupy_produkty') || domyslne();
+      if (!this.dane.some(k => k.inne || k.n === 'Inne')) this.dane.push({n:'Inne', i:'📦', inne:true, p:[]});
     } catch (e) { this.blad = 'Nie można wczytać danych: ' + e.message; return this.rysuj(); }
     await this.odswiez();
   }
@@ -136,10 +137,18 @@ class ZakupyCard extends HTMLElement {
     f.lista.splice(f.lista.indexOf(f.obj), 1);
     this.form = null; this.kat = null; this.rysuj(); await this.zapiszDane('zakupy_produkty', this.dane);
   }
-  dodajInny() {
-    const t = (this.inny || '').trim();
-    this.inny = null;
-    if (t) return this.dodaj(t);
+  async dodajReczny() {
+    const w = this.wpis, t = (w?.t || '').trim();
+    this.wpis = null;
+    if (!t) return;
+    let p = this.dane.flatMap(k => k.p).find(x => x.n.toLowerCase() === t.toLowerCase()), zapis;
+    if (!p) {
+      const cel = this.dane.find(k => k.n === w.k) || this.dane.find(k => k.inne || k.n === 'Inne');
+      cel.p.push(p = {n:t, i:'🛍️', w:[], m:true});
+      zapis = this.zapiszDane('zakupy_produkty', this.dane);
+    }
+    if (!this.wpisy(p).length) await this.dodaj(p.n); else this.rysuj();
+    await zapis;
   }
   wczytajIkone(plik) {
     const img = new Image(), url = URL.createObjectURL(plik);
@@ -156,38 +165,49 @@ class ZakupyCard extends HTMLElement {
     const znane = this.dane.flatMap(k => k.p);
     const nazwy = this.items.filter(i => !znane.some(p => rozbierz(p, i.summary)))
       .map(i => i.summary.replace(/ \([^()]*\)$/, ''));
-    return {n:'Inne', i:'📦', inne:true, p:[...new Set(nazwy)].map(n => ({n, i:'📦', w:[], inne:true}))};
+    return {p:[...new Set(nazwy)].map(n => ({n, i:'📦', w:[], inne:true}))};
   }
   rysuj() {
     if (!this.dane) { this.shadowRoot.innerHTML = `<ha-card style="padding:12px">${esc(this.blad || 'Wczytywanie…')}</ha-card>`; return; }
     const akcje = [];
     const btn = (tekst, fn, klasa='', opis='') => { akcje.push(fn); return `<button data-a="${akcje.length-1}" class="${klasa}" ${opis ? `aria-label="${opis}" title="${opis}"` : ''}>${tekst}</button>`; };
-    const kafel = (x, fn, on, pod='', etykieta='', klasa='') => `<div class="t">${btn((etykieta ? `<small>${esc(etykieta)}</small>` : '') + ikona(x.i) + `<span>${esc(x.n)}</span>`, fn, 'k' + (on ? ' on' : '') + klasa)}${pod}</div>`;
+    const kafel = (x, fn, on, pod='', etykieta, klasa='') => `<div class="t">${etykieta === undefined ? '' : `<small class="e">${esc(etykieta) || '&nbsp;'}</small>`}${btn(ikona(x.i) + `<span>${esc(x.n)}</span>`, fn, 'k' + (on ? ' on' : '') + klasa)}${pod}</div>`;
     const licznik = (p, j) => `<div class="r">${btn('−', () => this.ilosc(p, j, -1), 'm', 'Mniej')}<b>${rozbierz(p, j.summary).ile}</b>${btn('+', () => this.ilosc(p, j, 1), 'm', 'Więcej')}</div>`;
     const produkt = (p, k, etykieta) => {
-      if (this.edycja) return kafel(p, () => this.edytuj('prod', p, k.p), false, '', etykieta);
+      if (this.edycja) return kafel(p, () => this.edytuj('prod', p, k.src.p), false, '', etykieta);
       const w = this.wpisy(p);
+      const chipy = this.otw === p.n && this.o.warianty === 'tak' && p.w.length > 0;
+      const ile = this.o.pokaz_ilosc === 'tak';
       let pod = '';
-      if (this.otw === p.n && this.o.warianty === 'tak' && p.w.length) {
-        const wybrane = w.map(i => rozbierz(p, i.summary).wariant);
-        pod += p.w.map(v => btn(esc(skrot(p, v)), () => this.wariant(p, v), 'm' + (wybrane.includes(v) ? ' on' : ''))).join('');
-      }
-      if (this.o.pokaz_ilosc === 'tak') pod += w.map(j => {
-        const v = rozbierz(p, j.summary).wariant;
-        return (w.length > 1 ? `<small>${esc(skrot(p, v))}</small>` : '') + licznik(p, j);
-      }).join('');
+      if (chipy) {
+        const goly = w.find(j => rozbierz(p, j.summary).wariant === p.n);
+        if (ile && goly) pod += licznik(p, goly);
+        pod += p.w.map(v => {
+          const j = w.find(x => rozbierz(p, x.summary).wariant === v);
+          return btn(esc(skrot(p, v)), () => this.wariant(p, v), 'm' + (j ? ' on' : '')) + (ile && j ? licznik(p, j) : '');
+        }).join('');
+      } else if (ile) pod += w.map(j => (w.length > 1 ? `<small>${esc(skrot(p, rozbierz(p, j.summary).wariant))}</small>` : '') + licznik(p, j)).join('');
       if (w.length === 1) {
         const s = rozbierz(p, w[0].summary);
-        const info = [s.wariant !== p.n ? skrot(p, s.wariant) : '', s.opis].filter(Boolean).join(', ');
+        const info = [!chipy && s.wariant !== p.n ? skrot(p, s.wariant) : '', s.opis].filter(Boolean).join(', ');
         pod += (info ? `<small>${esc(info)}</small>` : '') + btn('✎ opis', () => this.nota = {p, j:w[0], t:s.opis}, 'm');
       }
       return kafel(p, () => this.dotknij(p), w.length > 0, pod, etykieta, this.o.warianty === 'tak' && p.w.length ? ' war' : '');
     };
-    const inne = this.inne();
-    let kategorie = [...this.dane, ...(inne.p.length && !this.edycja ? [inne] : [])];
-    if (this.koszyk && !this.edycja) kategorie = kategorie.map(k => ({...k, p:k.p.filter(p => this.wpisy(p).length)})).filter(k => k.p.length);
-    const nowy = k => this.edycja ? kafel({n:'Nowy produkt', i:'➕'}, () => this.edytuj('prod', null, k.p)) : '';
-    const grupa = k => `<h4>${esc(k.n)} ${this.edycja ? btn('✎', () => this.edytuj('kat', k, this.dane), 'm', 'Edytuj kategorię') : ''}</h4><div class="g">${k.p.map(p => produkt(p, k)).join('')}${nowy(k)}</div>`;
+    const obce = this.inne().p;
+    let kategorie = this.dane.map(k => ({...k, src:k, p: !this.edycja && (k.inne || k.n === 'Inne') ? [...k.p, ...obce] : k.p}));
+    const reczne = this.dane.flatMap(k => k.p).filter(p => p.m);
+    const koszyk = this.koszyk && !this.edycja;
+    if (!this.edycja && !koszyk && reczne.length) kategorie.push({n:'Wpisane ręcznie', i:'🛒', p:reczne});
+    if (koszyk) kategorie = kategorie.map(k => ({...k, p:k.p.filter(p => this.wpisy(p).length)})).filter(k => k.p.length);
+    const dodawanie = (k, etykieta) => {
+      if (this.edycja) return kafel({n:'Nowy produkt', i:'➕'}, () => this.edytuj('prod', null, k.src.p), false, '', etykieta);
+      if (koszyk) return '';
+      const otwarte = this.wpis?.k === k.n;
+      return kafel({n:'Dodaj produkt', i:'➕'}, () => { this.wpis = {k:k.n, t:''}; this.fokus = true; }, otwarte, '', etykieta)
+        + (otwarte ? `<div class="r pole"><input data-v="wpis.t" placeholder="Nazwa produktu">${btn('Dodaj', () => this.dodajReczny(), 'on')}${btn('✕', () => this.wpis = null, '', 'Anuluj')}</div>` : '');
+    };
+    const grupa = k => `<h4>${esc(k.n)} ${this.edycja ? btn('✎', () => this.edytuj('kat', k.src, this.dane), 'm', 'Edytuj kategorię') : ''}</h4><div class="g">${k.p.map(p => produkt(p, k)).join('')}${dodawanie(k)}</div>`;
     let tresc;
     if (this.form) {
       const f = this.form;
@@ -198,14 +218,14 @@ class ZakupyCard extends HTMLElement {
       const n = this.nota;
       tresc = `<div class="p"><b>${esc(n.p.n)}</b><input data-v="nota.t" placeholder="Opis, np. producent"><div class="r">${btn('Zapisz', () => { this.nota = null; return this.zmien(n.j, zloz(n.p, {...rozbierz(n.p, n.j.summary), opis:n.t})); }, 'on')}${btn('Anuluj', () => this.nota = null)}</div></div>`;
     } else if (this.edycja) {
-      tresc = this.dane.map(grupa).join('');
+      tresc = kategorie.map(grupa).join('');
     } else if (this.koszyk && !kategorie.length) {
       tresc = '<p>Koszyk jest pusty.</p>';
     } else if (this.o.widok === 'kategorie' && !this.koszyk) {
       const k = kategorie.find(x => x.n === this.kat);
       tresc = k ? btn('← Kategorie', () => this.kat = null) + grupa(k) : `<div class="g">${kategorie.map(x => kafel(x, () => this.kat = x.n)).join('')}</div>`;
     } else if (this.o.uklad === 'ciagly') {
-      tresc = `<div class="g c">${kategorie.map(k => k.p.map((p,i) => produkt(p, k, i ? '' : k.n)).join('')).join('')}</div>`;
+      tresc = `<div class="g">${kategorie.map(k => k.p.map((p,i) => produkt(p, k, i ? '' : k.n)).join('') + dodawanie(k, k.p.length ? '' : k.n)).join('')}</div>`;
     } else tresc = kategorie.map(grupa).join('');
 
     const listy = Object.keys(this._hass.states).filter(e => e.startsWith('todo.'));
@@ -213,11 +233,10 @@ class ZakupyCard extends HTMLElement {
     const ust = this.ust ? `<div class="p">${wybor('lista', 'Lista zakupów', listy.map(e => [e, this._hass.states[e].attributes.friendly_name || e]), this.entity)}
       ${Object.entries(OPCJE).map(([k,[l,o]]) => wybor(k, l, Object.entries(o), this.o[k])).join('')}
       <div class="r">${btn('➕ Nowa kategoria', () => this.edytuj('kat', null, this.dane))}${btn(this.edycja ? '✔ Koniec edycji' : '✎ Edytuj produkty', () => { this.edycja = !this.edycja; this.ust = false; this.otw = null; })}</div></div>` : '';
-    const gora = (this.edycja ? btn('✔ Koniec edycji', () => this.edycja = false, 'on') : btn('➕ Inny', () => { this.inny = ''; this.ust = false; }))
+    const gora = (this.edycja ? btn('✔ Koniec edycji', () => this.edycja = false, 'on') : '')
       + (this.o.podsumowanie === 'tak' && !this.edycja ? btn(`🛒 Koszyk (${this.items.length})`, () => this.koszyk = !this.koszyk, this.koszyk ? 'on' : '') : '')
       + btn('⚙️', () => this.ust = !this.ust, 'z', 'Ustawienia');
     if (this.o.podsumowanie !== 'tak') this.koszyk = false;
-    const pole = this.inny != null ? `<div class="r"><input data-v="inny" placeholder="Nazwa produktu">${btn('Dodaj', () => this.dodajInny(), 'on ok')}${btn('Anuluj', () => this.inny = null)}</div>` : '';
     this.shadowRoot.innerHTML = `<style>
       ha-card{padding:10px}
       button,input,select{font:inherit;color:var(--primary-text-color);background:var(--card-background-color);border:2px solid var(--divider-color);border-radius:10px;padding:8px 10px;max-width:100%}
@@ -225,7 +244,8 @@ class ZakupyCard extends HTMLElement {
       .top,.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center} .top{justify-content:flex-end} .z{order:9}
       .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px;align-items:start}
       .t{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:center} .k{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
-      .c .k{position:relative;padding-top:18px} .k small{position:absolute;top:2px;left:4px;right:4px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--secondary-text-color)}
+      .e{height:16px;line-height:16px;font-size:11px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--secondary-text-color)}
+      .pole{grid-column:1/-1} .pole input{flex:1;min-width:0}
       .m{font-size:12px;padding:3px 8px}
       .k{position:relative} .war::after{content:'▾';position:absolute;right:4px;bottom:2px;width:16px;height:16px;line-height:16px;border-radius:50%;font-size:12px;background:var(--primary-color,#03a9f4);color:var(--text-primary-color,#fff)}
       .lista .war::after{right:10px;bottom:calc(50% - 8px)}
@@ -233,15 +253,18 @@ class ZakupyCard extends HTMLElement {
       .p{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0} .p>input{width:100%;box-sizing:border-box}
       .kasa .g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))} .kasa img{width:96px;height:96px} .kasa i{font-size:76px;line-height:96px} .kasa .k{font-size:17px;font-weight:600}
       .kompakt .g{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:4px} .kompakt img{width:32px;height:32px} .kompakt i{font-size:26px;line-height:32px} .kompakt .k{font-size:11px;padding-left:4px;padding-right:4px}
-      .lista .g{grid-template-columns:1fr;gap:4px} .lista .k{flex-direction:row;gap:12px;font-size:16px} .lista .c .k{padding-top:18px} .lista .k img{width:32px;height:32px} .lista .k i{font-size:26px;line-height:32px}
-    </style><ha-card class="${this.o.wyglad}"><div class="top">${gora}</div>${this.blad ? `<p>${esc(this.blad)}</p>` : ''}${ust}${pole}${tresc}</ha-card>`;
+      .lista .g{grid-template-columns:1fr;gap:4px} .lista .k{flex-direction:row;gap:12px;font-size:16px} .lista .k img{width:32px;height:32px} .lista .k i{font-size:26px;line-height:32px}
+    </style><ha-card class="${this.o.wyglad}"><div class="top">${gora}</div>${this.blad ? `<p>${esc(this.blad)}</p>` : ''}${ust}${tresc}</ha-card>`;
     const q = s => this.shadowRoot.querySelectorAll(s);
     q('[data-a]').forEach(b => b.onclick = () => { akcje[b.dataset.a](); this.rysuj(); });
     q('[data-o]').forEach(e => e.onchange = () => this.opcja(e.dataset.o, e.value));
     q('[data-v]').forEach(e => {
       const [a,b] = e.dataset.v.split('.'), cel = b ? this[a] : this, k = b || a;
       e.value = cel[k] || ''; e.oninput = () => cel[k] = e.value;
-      if (a === 'inny') e.onkeydown = x => { if (x.key === 'Enter') { this.dodajInny(); this.rysuj(); } };
+      if (a === 'wpis') {
+        e.onkeydown = x => { if (x.key === 'Enter') { this.dodajReczny(); this.rysuj(); } };
+        if (this.fokus) { this.fokus = false; e.focus(); }
+      }
     });
     q('[type=file]').forEach(e => e.onchange = () => e.files[0] && this.wczytajIkone(e.files[0]));
   }

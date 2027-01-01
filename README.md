@@ -7,7 +7,7 @@ Karta Home Assistant do tworzenia listy zakupów szybkimi przyciskami, jak na ka
 ## Funkcje
 - wszystkie produkty (układ ciągły lub w grupach) albo najpierw kategorie, 4 wyglądy
 - warianty i ilość bezpośrednio pod produktem, opis przez „✎ opis”
-- „➕ Inny” i kategoria „Inne” dla pozycji spoza karty
+- „Dodaj produkt” w każdej kategorii (produkt zostaje w bazie), kategorie „Wpisane ręcznie” i „Inne”
 - opcjonalny koszyk; ⚙️: lista, ustawienia i edycja produktów
 
 ## Wymagania
